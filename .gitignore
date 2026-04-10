@@ -1,0 +1,36 @@
+# BINARY
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# OUTPUT
+bin/
+dist/
+
+# LOG
+*.log
+
+# ENV (WAJIB!)
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go build
+*.out
+
+# Vendor (optional)
+vendor/
+
+# Coverage
+coverage.out
+
+# Temporary
+tmp/
