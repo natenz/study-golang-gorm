@@ -123,6 +123,7 @@ import (
 	"go-gin-postgres/config"
 	"go-gin-postgres/models"
 
+	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
 )
 
@@ -152,10 +153,18 @@ func GetUsers() ([]models.User, error) {
 // 	return products, err
 // }
 
-func CreateUser(name string, email string) error {
+func CreateUser(name string, email string, password string) error {
+
+	// hash password
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+	if err != nil {
+		return err
+	}
+
 	user := models.User{
-		Name:  name,
-		Email: email,
+		Name:     name,
+		Email:    email,
+		Password: string(hashedPassword),
 	}
 
 	return config.DB.Create(&user).Error
@@ -172,4 +181,15 @@ func UpdateUser(id int, name string, email string) error {
 
 func DeleteUser(id int) error {
 	return config.DB.Delete(&models.User{}, id).Error
+}
+
+func GetUserByEmail(email string) (*models.User, error) {
+	var user models.User
+
+	err := config.DB.Where("email = ?", email).First(&user).Error
+	if err != nil {
+		return nil, err
+	}
+
+	return &user, nil
 }

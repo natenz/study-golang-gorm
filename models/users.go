@@ -29,6 +29,7 @@ type User struct {
 	ID       uint      `json:"id" gorm:"primaryKey"`
 	Name     string    `json:"name"`
 	Email    string    `json:"email"`
+	Password string    `json:"-"`
 	UserData *UserData `json:"user_data,omitempty"`
 }
 
