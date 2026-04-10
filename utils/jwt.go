@@ -3,12 +3,14 @@ package utils
 import (
 	"time"
 
+	"go-gin-postgres/config"
+
 	"github.com/golang-jwt/jwt/v5"
 )
 
-var SECRET_KEY = []byte("SECRET_LO") // ganti nanti pakai env
-
 func GenerateToken(userID uint, email string) (string, error) {
+	secret := []byte(config.GetEnv("JWT_SECRET"))
+
 	claims := jwt.MapClaims{
 		"user_id": userID,
 		"email":   email,
@@ -16,5 +18,5 @@ func GenerateToken(userID uint, email string) (string, error) {
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
-	return token.SignedString(SECRET_KEY)
+	return token.SignedString(secret)
 }

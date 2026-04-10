@@ -28,6 +28,7 @@ import (
 
 func main() {
 	config.ConnectDB()
+	config.LoadEnv()
 
 	config.DB.AutoMigrate(
 		&models.User{},

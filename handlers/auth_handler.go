@@ -49,3 +49,4 @@ fmt.Println("HASH DB:", user.Password)
 		"token":   token,
 	})
 }
+
